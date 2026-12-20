@@ -7,3 +7,9 @@ _instaladores
 
 # PDFs e imagens baixados ao testar o painel
 Downloads
+
+# Arquivos de senha que nunca podem ser versionados
+senhabanco.txt
+*senha*
+*password*
+*.secret

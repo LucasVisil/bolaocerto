@@ -49,9 +49,10 @@ Logo/, Icones/            arquivos originais do Lucas (fonte da marca, não apag
 - Os PNGs originais em `Logo/` e `Icones/` são a fonte da verdade das cores.
 
 ## Ao mudar o banco
-- Crie uma nova migração (`supabase/migrations/002_...sql`); não edite a 001 depois que estiver em produção.
+- Crie uma nova migração (`supabase/migrations/003_...sql`); não edite as anteriores depois que estiverem em produção.
+- O projeto foi criado com **"Grant API access to new tables" DESLIGADO**. Tabela nova não recebe permissão nenhuma sozinha: conceda na mão (veja `002_permissoes.sql`), senão o painel e as functions não leem nada. `anon` nunca ganha permissão de tabela.
 - Funções novas: o Supabase dá EXECUTE para `anon` por padrão. Revogue e conceda só o necessário.
-- Views do painel usam `security_invoker = true`.
+- Views do painel usam `security_invoker = true`, então o papel `authenticated` também precisa de SELECT nas tabelas de baixo; quem filtra as linhas é o RLS.
 
 ## Decisões já tomadas com o Lucas (não reabrir)
 - Taxa: R$ 7,80 por jogo é o preço cobrado (serviço de ir à lotérica). `custo_aposta` (R$ 6,00) é só para calcular o ganho.
