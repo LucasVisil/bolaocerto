@@ -52,6 +52,27 @@ O organizador tem um painel com bolões, PDF dos jogos para a lotérica, pagamen
 - Surpresinha nunca gera um jogo que já exista em qualquer bolão. Jogo manual igual a bolão anterior só mostra um aviso.
 - A cota de cada pessoa é jogos pagos dela ÷ jogos pagos do bolão.
 
+## Ver as telas sem banco nenhum (modo demonstração)
+
+Enquanto o Supabase e o Mercado Pago não estiverem configurados, dá para
+navegar pelo site inteiro com dados falsos:
+
+```bash
+npm install
+npm run dev -- --port 5180
+```
+
+- Site: <http://localhost:5180/>
+- Painel: <http://localhost:5180/admin> (qualquer e-mail e senha entram)
+
+Uma faixa amarela no alto avisa que é demonstração. O Pix é um desenho, não
+é um código de verdade, e o pagamento "cai" sozinho depois de 20 segundos
+para você ver a tela de confirmação e o recibo.
+
+Isso é ligado pela linha `VITE_DEMO=1` do seu `.env`. Coloque `0` quando o
+Supabase estiver no ar. Em produção a variável não existe e o Vite tira o
+arquivo `src/lib/demo.js` do build — nada disso vai para o site publicado.
+
 ## Rodar no computador
 ```bash
 npm install
