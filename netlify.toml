@@ -3,6 +3,14 @@
   publish = "dist"
   functions = "netlify/functions"
 
+[build.environment]
+  # O Netlify varre o build atrás dos valores das variáveis de ambiente e barra o
+  # deploy se achar algum. As VITE_* precisam estar no JavaScript: é assim que o
+  # Vite entrega a chave pública e a URL ao navegador. Então elas ficam de fora da
+  # varredura — e só elas. SUPABASE_SERVICE_ROLE_KEY e MP_ACCESS_TOKEN continuam
+  # sendo vigiados: se um dia vazarem para o bundle, o deploy falha, como deve ser.
+  SECRETS_SCAN_OMIT_KEYS = "VITE_SUPABASE_URL,VITE_SUPABASE_ANON_KEY,VITE_SITE_URL,VITE_DEMO"
+
 [[redirects]]
   from = "/*"
   to = "/index.html"
